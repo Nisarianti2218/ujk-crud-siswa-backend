@@ -30,12 +30,15 @@ exports.getSiswaById = (req, res) => {
 
 exports.updateSiswa = (req, res) => {
     const { id } = req.params;
-    const { Nama_siswa, Alamat_siswa, Tgl_siswa, Jurusan_siswa } = req.body;
+    const { kode_siswa, Nama_siswa, Alamat_siswa, Tgl_siswa, Jurusan_siswa } = req.body;
     db.query(
-        'update data_siswa set Nama_siswa=?, Alamat_siswa=?, Tgl_siswa=?, Jurusan_siswa=? where Kode_siswa=?',
-        [Nama_siswa, Alamat_siswa, Tgl_siswa, Jurusan_siswa, id],
+        'update data_siswa set Kode_siswa=?, Nama_siswa=?, Alamat_siswa=?, Tgl_siswa=?, Jurusan_siswa=? where Kode_siswa=?',
+        [kode_siswa, Nama_siswa, Alamat_siswa, Tgl_siswa, Jurusan_siswa, id],
         (err, result) => {
             if (err) return res.status(500).json({ error: err.message });
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ message: 'tidak ditemukan' });
+            }
             res.json({ message: 'berhasil diupdate' });
         }
     );
